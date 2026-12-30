@@ -2713,7 +2713,7 @@
 .rev-kv .v { font-size: 13px; color: #0f172a; font-weight: 700; margin-top: 2px; }
 
 
-/* === 1-Person Google Auth Lock Screen & Cloud Sync Badge === */
+/* === 1-Person Email/Password Auth Lock Screen & Cloud Sync Badge === */
 body[data-auth="locked"] > header.topbar,
 body[data-auth="locked"] > nav.tabs-bar,
 body[data-auth="locked"] > nav.mobile-bottom-nav,
@@ -2767,27 +2767,83 @@ body[data-auth="unlocked"] #auth-lock-screen {
   margin-bottom: 20px;
   line-height: 1.45;
 }
-.btn-google-signin {
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.auth-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  padding-left: 2px;
+}
+.auth-input {
   width: 100%;
   min-height: 48px;
+  padding: 10px 14px;
   border-radius: 12px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
   color: #0f172a;
-  font-size: 14.5px;
-  font-weight: 700;
+  font-size: 16px;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.auth-input::placeholder { color: #94a3b8; }
+.auth-input:focus {
+  outline: none;
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+}
+.btn-email-login {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 4px;
+  border-radius: 12px;
+  border: 1px solid #1e3a8a;
+  background: linear-gradient(145deg, #0f172a, #1e3a8a);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  font-family: inherit;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  transition: opacity 0.15s ease, transform 0.1s ease;
+  box-shadow: 0 6px 16px rgba(30, 58, 138, 0.24);
 }
-.btn-google-signin:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+.btn-email-login:hover { opacity: 0.92; }
+.btn-email-login:active { transform: translateY(1px); }
+.btn-email-login:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
 }
+.btn-reset-link {
+  margin-top: 14px;
+  padding: 6px 4px;
+  border: none;
+  background: none;
+  color: #1e40af;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.btn-reset-link:hover { color: #0f172a; }
+.btn-reset-link:disabled { color: #94a3b8; cursor: default; text-decoration: none; }
 .auth-error {
   margin-top: 14px;
   padding: 10px 12px;
@@ -2795,6 +2851,18 @@ body[data-auth="unlocked"] #auth-lock-screen {
   background: #fef2f2;
   border: 1px solid #fecaca;
   color: #b91c1c;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+}
+.auth-info {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.45;
@@ -2841,7 +2909,7 @@ body[data-auth="unlocked"] #auth-lock-screen {
 </style>
 </head>
 <body data-auth="locked">
-<!-- 1-Person Google Sign-In Lock Screen -->
+<!-- 1-Person Email/Password Sign-In Lock Screen -->
 <div id="auth-lock-screen" role="dialog" aria-modal="true" aria-label="2027 투자 원칙 로그인">
   <div class="auth-card">
     <div class="auth-logo">
@@ -2851,17 +2919,23 @@ body[data-auth="unlocked"] #auth-lock-screen {
       </svg>
     </div>
     <div class="auth-title">2027 투자 원칙</div>
-    <div class="auth-sub">허용된 본인 Google 계정으로만 접속할 수 있는<br>1인 전용 보안 투자 대시보드입니다.</div>
-    <button type="button" class="btn-google-signin" id="btn-google-login">
-      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-        <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
-        <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
-        <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
-        <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>
-      </svg>
-      <span>Google 계정으로 로그인</span>
-    </button>
+    <div class="auth-sub">등록된 본인 이메일·비밀번호로만 접속할 수 있는<br>1인 전용 보안 투자 대시보드입니다.</div>
+    <form id="auth-email-form" class="auth-form" novalidate>
+      <label class="auth-field">
+        <span class="auth-label">아이디(이메일)</span>
+        <input type="email" id="auth-email" name="email" class="auth-input" placeholder="아이디(이메일)" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required>
+      </label>
+      <label class="auth-field">
+        <span class="auth-label">비밀번호</span>
+        <input type="password" id="auth-password" name="password" class="auth-input" placeholder="비밀번호" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn-email-login" id="btn-email-login">
+        <span id="btn-email-login-label">로그인</span>
+      </button>
+    </form>
+    <button type="button" class="btn-reset-link" id="btn-password-reset">비밀번호 재설정 메일 받기</button>
     <div id="auth-error-msg" class="auth-error" hidden></div>
+    <div id="auth-info-msg" class="auth-info" hidden></div>
     <div class="auth-foot">공개 저장소에는 개인 자산 데이터가 포함되지 않으며,<br>인증 통과 후 본인 Firebase DB에서만 데이터를 불러옵니다.</div>
   </div>
 </div>
@@ -3723,7 +3797,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: '466178003811',
   appId: '1:466178003811:web:41c0e14e090b1740383956'
 };
-const ALLOWED_UID = '여기에_본인_UID';
+const ALLOWED_UID = '1kw2ywpk54ep5BDZTv1PusHK7P92';
 
 // Service Worker 등록 (정적 앱 셸만 캐시, Firebase/인증/외부 API 제외)
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -9719,12 +9793,18 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof l
 
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+  import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
   import { getDatabase, ref, get, set, onValue } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
 
-  const loginBtn = document.getElementById('btn-google-login');
+  const loginForm = document.getElementById('auth-email-form');
+  const emailInput = document.getElementById('auth-email');
+  const passwordInput = document.getElementById('auth-password');
+  const loginSubmitBtn = document.getElementById('btn-email-login');
+  const loginSubmitLabel = document.getElementById('btn-email-login-label');
+  const resetBtn = document.getElementById('btn-password-reset');
   const logoutBtn = document.getElementById('btn-cloud-logout');
   const errBox = document.getElementById('auth-error-msg');
+  const infoBox = document.getElementById('auth-info-msg');
   const syncBadge = document.getElementById('cloud-sync-badge');
 
   function setSyncBadge(mode, text) {
@@ -9734,9 +9814,60 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof l
   }
 
   function showAuthError(msg) {
+    if (infoBox) infoBox.hidden = true;
     if (!errBox) return;
     errBox.textContent = msg;
     errBox.hidden = false;
+  }
+
+  function showAuthInfo(msg) {
+    if (errBox) errBox.hidden = true;
+    if (!infoBox) return;
+    infoBox.textContent = msg;
+    infoBox.hidden = false;
+  }
+
+  function clearAuthMessages() {
+    if (errBox) errBox.hidden = true;
+    if (infoBox) infoBox.hidden = true;
+  }
+
+  function setLoginLoading(loading) {
+    if (loginSubmitBtn) loginSubmitBtn.disabled = loading;
+    if (loginSubmitLabel) loginSubmitLabel.textContent = loading ? '로그인 중…' : '로그인';
+  }
+
+  function authErrorMessage(err) {
+    const code = (err && err.code) ? String(err.code) : '';
+    switch (code) {
+      case 'auth/invalid-email':
+        return '이메일 형식이 올바르지 않습니다.';
+      case 'auth/missing-password':
+        return '비밀번호를 입력해 주세요.';
+      case 'auth/invalid-credential':
+      case 'auth/wrong-password':
+      case 'auth/user-not-found':
+        return '이메일 또는 비밀번호를 확인해 주세요.';
+      case 'auth/too-many-requests':
+        return '시도가 많았습니다. 잠시 후 다시 시도해 주세요.';
+      case 'auth/user-disabled':
+        return '이 계정은 사용이 중지되었습니다.';
+      case 'auth/network-request-failed':
+        return '네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+      case 'auth/operation-not-allowed':
+        return '이메일/비밀번호 로그인이 아직 설정되지 않았습니다. Firebase Authentication 설정을 확인해 주세요.';
+      default:
+        return '로그인에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+    }
+  }
+
+  function resetErrorMessage(err) {
+    const code = (err && err.code) ? String(err.code) : '';
+    if (code === 'auth/invalid-email') return '이메일 형식이 올바르지 않습니다.';
+    if (code === 'auth/too-many-requests') return '요청이 많았습니다. 잠시 후 다시 시도해 주세요.';
+    if (code === 'auth/network-request-failed') return '네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+    if (code === 'auth/operation-not-allowed') return '이메일/비밀번호 로그인이 아직 설정되지 않았습니다. Firebase Authentication 설정을 확인해 주세요.';
+    return '재설정 메일 발송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
   }
 
   function isConfigured() {
@@ -9752,16 +9883,21 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof l
   if (!isConfigured()) {
     showAuthError('설정 필요: index.html 상단의 FIREBASE_CONFIG와 ALLOWED_UID를 본인 Firebase 프로젝트 값으로 교체해 주세요.');
     setSyncBadge('offline', '설정 필요');
-    if (loginBtn) {
-      loginBtn.addEventListener('click', () => {
+    if (loginForm) {
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
         showAuthError('index.html 상단의 FIREBASE_CONFIG를 먼저 입력한 뒤 다시 로그인해 주세요. (README_배포가이드.md 참고)');
+      });
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        showAuthError('index.html 상단의 FIREBASE_CONFIG를 먼저 입력한 뒤 다시 시도해 주세요.');
       });
     }
   } else {
     const app = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app);
     const db = getDatabase(app);
-    const provider = new GoogleAuthProvider();
 
     let currentUid = null;
     let saveTimer = null;
@@ -9788,13 +9924,59 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof l
       }, 400);
     };
 
-    if (loginBtn) {
-      loginBtn.addEventListener('click', async () => {
-        if (errBox) errBox.hidden = true;
+    if (loginForm) {
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (loginSubmitBtn && loginSubmitBtn.disabled) return;
+        const email = emailInput ? emailInput.value.trim() : '';
+        const password = passwordInput ? passwordInput.value : '';
+        if (!email) {
+          showAuthError('이메일(아이디)을 입력해 주세요.');
+          if (emailInput) emailInput.focus();
+          return;
+        }
+        if (!password) {
+          showAuthError('비밀번호를 입력해 주세요.');
+          if (passwordInput) passwordInput.focus();
+          return;
+        }
+        clearAuthMessages();
+        setLoginLoading(true);
         try {
-          await signInWithPopup(auth, provider);
+          await signInWithEmailAndPassword(auth, email, password);
         } catch (err) {
-          showAuthError('Google 로그인에 실패했습니다. 승인된 도메인 설정을 확인해 주세요.');
+          showAuthError(authErrorMessage(err));
+          if (passwordInput) {
+            passwordInput.value = '';
+            passwordInput.focus();
+          }
+        } finally {
+          setLoginLoading(false);
+        }
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', async () => {
+        if (resetBtn.disabled) return;
+        const email = emailInput ? emailInput.value.trim() : '';
+        if (!email) {
+          showAuthError('비밀번호 재설정 메일을 받을 이메일(아이디)을 먼저 입력해 주세요.');
+          if (emailInput) emailInput.focus();
+          return;
+        }
+        clearAuthMessages();
+        resetBtn.disabled = true;
+        const originalText = resetBtn.textContent;
+        resetBtn.textContent = '재설정 메일 보내는 중…';
+        try {
+          await sendPasswordResetEmail(auth, email);
+          showAuthInfo('비밀번호 재설정 메일을 보냈습니다. 등록된 이메일이라면 받은편지함을 확인해 주세요.');
+        } catch (err) {
+          showAuthError(resetErrorMessage(err));
+        } finally {
+          resetBtn.disabled = false;
+          resetBtn.textContent = originalText;
         }
       });
     }
@@ -9806,6 +9988,8 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof l
         await signOut(auth);
         document.body.setAttribute('data-auth', 'locked');
         setSyncBadge('offline', '로그아웃');
+        clearAuthMessages();
+        if (passwordInput) passwordInput.value = '';
       });
     }
 
@@ -9825,7 +10009,8 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof l
       }
 
       currentUid = user.uid;
-      if (errBox) errBox.hidden = true;
+      clearAuthMessages();
+      if (passwordInput) passwordInput.value = '';
       document.body.setAttribute('data-auth', 'unlocked');
       setSyncBadge('saving', '불러오는 중');
 

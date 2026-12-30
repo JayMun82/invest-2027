@@ -4,8 +4,8 @@
     ".write": false,
     "users": {
       "$uid": {
-        ".read": "auth != null && auth.uid === $uid && auth.uid === '여기에_본인_UID'",
-        ".write": "auth != null && auth.uid === $uid && auth.uid === '여기에_본인_UID'"
+        ".read": "auth != null && auth.uid === $uid && auth.uid === '1kw2ywpk54ep5BDZTv1PusHK7P92'",
+        ".write": "auth != null && auth.uid === $uid && auth.uid === '1kw2ywpk54ep5BDZTv1PusHK7P92'"
       }
     }
   }

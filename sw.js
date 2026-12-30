@@ -1,6 +1,6 @@
 // 2027 투자 원칙 Service Worker
 // [중요] index.html 또는 정적 파일을 수정·재배포할 때마다 아래 CACHE_NAME 버전을 +1 올려 주세요 (예: v1 -> v2).
-const CACHE_NAME = 'invest-2027-v1';
+const CACHE_NAME = 'invest-2027-v2';
 
 // 오프라인에서도 바로 열릴 정적 앱 셸만 캐시합니다. (개인 데이터/API 절대 캐시 금지)
 const APP_SHELL = [
